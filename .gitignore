@@ -9,3 +9,6 @@ build/
 
 # Logs
 *.log
+
+# Variáveis de ambiente
+.env
