@@ -5,7 +5,18 @@ import java.awt.*;
 
 public class WeatherInterface extends JFrame {
     
+    // User text field
     private JTextField cityField;
+    
+    // Output labels
+    private JLabel temperatureLabel;
+    private JLabel maxTemperatureLabel;
+    private JLabel minTemperatureLabel;
+    private JLabel humidityLabel;
+    private JLabel conditionsLabel;
+    private JLabel precipitationLabel;
+    private JLabel windSpeedLabel;
+    private JLabel windDirectionLabel;
     
     // Constructor / Create the window
     public WeatherInterface() {
@@ -28,21 +39,50 @@ public class WeatherInterface extends JFrame {
         // Top panel
         JPanel topPanel = new JPanel();
         
-        // Add label to top panel
+        // Add label to the top panel
         topPanel.add(new JLabel("Cidade:"));
         
-        // User text field
+        // sized text field
         cityField = new JTextField(20);
         
-        // Add user text field to top panel
+        // Add user text field to the top panel
         topPanel.add(cityField);
         
         // Search button
         JButton searchButton = new JButton("Buscar");
         topPanel.add(searchButton);
         
-        // position top panel to window top
+        // position top panel to the window top
         add(topPanel,BorderLayout.NORTH);
+        
+        // Results panel
+        JPanel resultsPanel = new JPanel();
+        
+        // Results panel layout
+        resultsPanel.setLayout(new GridLayout(8, 1));
+        
+        // Init labels
+        temperatureLabel = new JLabel("Temperatura: --");
+        maxTemperatureLabel = new JLabel("Máxima: --");
+        minTemperatureLabel = new JLabel("Mínima: --");
+        humidityLabel = new JLabel("Umidade: --");
+        conditionsLabel = new JLabel("Condição: --");
+        precipitationLabel = new JLabel("Precipitação: --");
+        windSpeedLabel = new JLabel("Velocidade do vento: --");
+        windDirectionLabel = new JLabel("Direção do vento: --");
+        
+        // Add labels to the results panel
+        resultsPanel.add(temperatureLabel);
+        resultsPanel.add(maxTemperatureLabel);
+        resultsPanel.add(minTemperatureLabel);
+        resultsPanel.add(humidityLabel);
+        resultsPanel.add(conditionsLabel);
+        resultsPanel.add(precipitationLabel);
+        resultsPanel.add(windSpeedLabel);
+        resultsPanel.add(windDirectionLabel);
+        
+        // Add results panel to the window center
+        add(resultsPanel, BorderLayout.CENTER);
         
         // Turn visible the window
         setVisible(true);
