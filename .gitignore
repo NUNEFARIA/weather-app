@@ -1,8 +1,11 @@
-#ignore all
-*
+# IntelliJ
+.idea/
+*.iml
 
-#Allows you to navegate through folders
-!*/
+# Compilados
+out/
+target/
+build/
 
-#Allows java files
-!*.java
+# Logs
+*.log
