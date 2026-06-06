@@ -1,0 +1,15 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Compilados
+out/
+target/
+build/
+
+# Logs
+*.log
+
+# Variáveis de ambiente
+.env
+
