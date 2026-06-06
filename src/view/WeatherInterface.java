@@ -54,6 +54,11 @@ public class WeatherInterface extends JFrame {
         // sized text field
         cityField = new JTextField(20);
         
+        // Allow Enter to search
+        cityField.addActionListener(
+                e -> searchWeather()
+        );
+        
         // Add user text field to the top panel
         topPanel.add(cityField);
         
@@ -95,6 +100,9 @@ public class WeatherInterface extends JFrame {
         // Add results panel to the window center
         add(resultsPanel, BorderLayout.CENTER);
         
+        // initializes with cursor in the field
+        cityField.requestFocus();
+        
         // Turn visible the window
         setVisible(true);
     }
@@ -112,7 +120,7 @@ public class WeatherInterface extends JFrame {
             WeatherDTO weatherDTO = weatherService.searchWeather(city);
             
             // Update weather labels
-            updateWeather(weatherDTO);
+            updateWeatherLabels(weatherDTO);
         
         } catch (Exception e) {
             
@@ -127,29 +135,29 @@ public class WeatherInterface extends JFrame {
     }
     
     // Update weather labels operation
-    private void updateWeather(WeatherDTO weather) {
+    private void updateWeatherLabels(WeatherDTO weather) {
         
         temperatureLabel.setText(
                 "Temperatura: "
-                        + weather.getTemperature()
+                        + String.format("%.1f", weather.getTemperature())
                         + " °C"
         );
         
         maxTemperatureLabel.setText(
                 "Máxima: "
-                        + weather.getMaxTemperature()
+                        + String.format("%.1f", weather.getMaxTemperature())
                         + " °C"
         );
         
         minTemperatureLabel.setText(
                 "Mínima: "
-                        + weather.getMinTemperature()
+                        + String.format("%.1f", weather.getMinTemperature())
                         + " °C"
         );
         
         humidityLabel.setText(
                 "Umidade: "
-                        + weather.getHumidity()
+                        + String.format("%.1f", weather.getHumidity())
                         + " %"
         );
         
@@ -160,13 +168,13 @@ public class WeatherInterface extends JFrame {
         
         precipitationLabel.setText(
                 "Precipitação: "
-                        + weather.getPrecipitation()
+                        + String.format("%.1f", weather.getPrecipitation())
                         + " mm"
         );
         
         windSpeedLabel.setText(
                 "Velocidade do vento: "
-                        + weather.getWindSpeed()
+                        + String.format("%.1f", weather.getWindSpeed())
                         + " km/h"
         );
         
