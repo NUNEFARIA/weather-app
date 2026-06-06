@@ -2,11 +2,18 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
+
+import model.WeatherDTO;
+import service.WeatherService;
 
 public class WeatherInterface extends JFrame {
     
     // User text field
     private JTextField cityField;
+    
+    // Weather search service
+    private WeatherService weatherService;
     
     // Output labels
     private JLabel temperatureLabel;
@@ -20,6 +27,9 @@ public class WeatherInterface extends JFrame {
     
     // Constructor / Create the window
     public WeatherInterface() {
+        
+        // init Weather search service
+        weatherService = new WeatherService();
         
         // Window title
         setTitle("Weather APP");
@@ -50,6 +60,8 @@ public class WeatherInterface extends JFrame {
         
         // Search button
         JButton searchButton = new JButton("Buscar");
+        
+        searchButton.addActionListener(e -> searchWeather());
         topPanel.add(searchButton);
         
         // position top panel to the window top
@@ -87,5 +99,27 @@ public class WeatherInterface extends JFrame {
         // Turn visible the window
         setVisible(true);
     }
-
+    
+    // Search the Weather
+    private void searchWeather() throws IOException, InterruptedException {
+        
+        // Try capture the city message
+        try {
+            
+            // capture city
+            String city = cityField.getText();
+            
+            WeatherDTO weatherDTO = weatherService.searchWeather(city);
+        
+        } catch (IOException e) {
+            
+            // Show error message
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
 }
