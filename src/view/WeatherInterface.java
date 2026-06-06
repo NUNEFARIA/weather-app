@@ -2,7 +2,6 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.IOException;
 
 import model.WeatherDTO;
 import service.WeatherService;
@@ -101,7 +100,7 @@ public class WeatherInterface extends JFrame {
     }
     
     // Search the Weather
-    private void searchWeather() throws IOException, InterruptedException {
+    private void searchWeather() {
         
         // Try capture the city message
         try {
@@ -109,9 +108,13 @@ public class WeatherInterface extends JFrame {
             // capture city
             String city = cityField.getText();
             
+            // Search city weather
             WeatherDTO weatherDTO = weatherService.searchWeather(city);
+            
+            // Update weather labels
+            updateWeather(weatherDTO);
         
-        } catch (IOException e) {
+        } catch (Exception e) {
             
             // Show error message
             JOptionPane.showMessageDialog(
@@ -121,5 +124,57 @@ public class WeatherInterface extends JFrame {
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+    
+    // Update weather labels operation
+    private void updateWeather(WeatherDTO weather) {
+        
+        temperatureLabel.setText(
+                "Temperatura: "
+                        + weather.getTemperature()
+                        + " °C"
+        );
+        
+        maxTemperatureLabel.setText(
+                "Máxima: "
+                        + weather.getMaxTemperature()
+                        + " °C"
+        );
+        
+        minTemperatureLabel.setText(
+                "Mínima: "
+                        + weather.getMinTemperature()
+                        + " °C"
+        );
+        
+        humidityLabel.setText(
+                "Umidade: "
+                        + weather.getHumidity()
+                        + " %"
+        );
+        
+        conditionsLabel.setText(
+                "Condição: "
+                        + weather.getConditions()
+        );
+        
+        precipitationLabel.setText(
+                "Precipitação: "
+                        + weather.getPrecipitation()
+                        + " mm"
+        );
+        
+        windSpeedLabel.setText(
+                "Velocidade do vento: "
+                        + weather.getWindSpeed()
+                        + " km/h"
+        );
+        
+        windDirectionLabel.setText(
+                "Direção do vento: "
+                        + weather.getWindDirection()
+        );
+        
+        
     }
 }
