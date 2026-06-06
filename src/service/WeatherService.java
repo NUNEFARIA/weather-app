@@ -19,7 +19,7 @@ public class WeatherService {
     private static final String BASE_URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/";
     
     // Build the URL
-    private String builderURL(String city) {
+    private String buildeURL(String city) {
         
         return BASE_URL +
                 city + "/today?" +
@@ -30,6 +30,7 @@ public class WeatherService {
         
     }
     
+    // Convert degrees to directions
     private String convertWindDirection(double degrees) {
         
         if(degrees >= 337.5 || degrees < 22.5) {
@@ -66,6 +67,9 @@ public class WeatherService {
     // Search for weather in a specific city
     public WeatherDTO searchWeather(String city) throws IOException, InterruptedException {
         
+        // Remove extra space
+        city = city.trim();
+        
         // Validate city
         if(city == null || city.isBlank()) {
             throw new IllegalArgumentException(
@@ -74,7 +78,7 @@ public class WeatherService {
         }
         
         // Build URL
-        String url = builderURL(city);
+        String url = buildeURL(city);
         
         // Create HttpClient
         HttpClient client = HttpClient.newHttpClient();
