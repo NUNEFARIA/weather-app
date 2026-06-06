@@ -30,6 +30,11 @@ public class WeatherService {
     public WeatherDTO searchWeather(String city) throws IOException, InterruptedException {
         
         // Validate city
+        if(city == null || city.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Digite uma cidade."
+            );
+        }
         
         // Build URL
         String url = builderURL(city);
@@ -47,6 +52,13 @@ public class WeatherService {
         HttpResponse<String> response = client.send(
                 request,
                 HttpResponse.BodyHandlers.ofString());
+        
+        // Valid if city exist wos found
+        if (response.statusCode() != 200) {
+            throw new RuntimeException(
+                    "Cidade não encontrada."
+            );
+        }
         
         // Read JSON
         System.out.println(response.body());
