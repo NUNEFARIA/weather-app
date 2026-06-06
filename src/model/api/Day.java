@@ -1,5 +1,10 @@
 package model.api;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+// everything that doesn't exist in the class
+@JsonIgnoreProperties(ignoreUnknown = true)
+
 public class Day {
     
     private double tempmax;

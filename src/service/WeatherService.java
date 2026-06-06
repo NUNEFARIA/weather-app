@@ -2,6 +2,8 @@ package service;
 
 import config.EnvConfig;
 import model.WeatherDTO;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import model.api.ApiResponse;
 
 import java.io.IOException;
 import java.net.URI;
@@ -61,7 +63,16 @@ public class WeatherService {
         }
         
         // Read JSON
-        System.out.println(response.body());
+        ObjectMapper mapper = new ObjectMapper();
+        ApiResponse apiResponse = mapper.readValue(
+                response.body(),
+                ApiResponse.class
+        );
+        System.out.println(
+                apiResponse
+                        .getCurrentConditions()
+                        .getTemp()
+        );
         
         // Convert JSON with Jackson
         
