@@ -4,6 +4,10 @@ import model.WeatherDTO;
 
 public class WeatherService {
     
+    private static final String API_KEY = "";
+    private static final String BASE_URL =
+            "//weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/";
+    
     // Search for weather in a specific city
     public WeatherDTO searchWeather(String city) {
         
