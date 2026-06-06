@@ -3,7 +3,7 @@ package model.api;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.List;
 
-// everything that doesn't exist in the class
+// ignore everything that doesn't exist in the class
 @JsonIgnoreProperties(ignoreUnknown = true)
 
 public class ApiResponse {

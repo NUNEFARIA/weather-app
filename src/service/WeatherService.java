@@ -4,6 +4,8 @@ import config.EnvConfig;
 import model.WeatherDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import model.api.ApiResponse;
+import model.api.CurrentConditions;
+import model.api.Day;
 
 import java.io.IOException;
 import java.net.URI;
@@ -26,6 +28,39 @@ public class WeatherService {
                 "&elements=temp,tempmax,tempmin,humidity,conditions,precip,windspeed,winddir" +
                 "&unitGroup=metric&lang=pt";
         
+    }
+    
+    private String convertWindDirection(double degrees) {
+        
+        if(degrees >= 337.5 || degrees < 22.5) {
+            return "Norte";
+        }
+        
+        if (degrees < 67.5) {
+            return "Nordeste";
+        }
+        
+        if (degrees < 112.5) {
+            return "Leste";
+        }
+        
+        if (degrees < 157.5) {
+            return "Sudeste";
+        }
+        
+        if (degrees < 202.5) {
+            return "Sul";
+        }
+        
+        if (degrees < 247.5) {
+            return "Sudoeste";
+        }
+        
+        if (degrees < 292.5) {
+            return "Oeste";
+        }
+        
+        return "Noroeste";
     }
     
     // Search for weather in a specific city
@@ -64,21 +99,27 @@ public class WeatherService {
         
         // Read JSON
         ObjectMapper mapper = new ObjectMapper();
+        
+        // Convert JSON with Jackson
         ApiResponse apiResponse = mapper.readValue(
                 response.body(),
                 ApiResponse.class
         );
-        System.out.println(
-                apiResponse
-                        .getCurrentConditions()
-                        .getTemp()
-        );
-        
-        // Convert JSON with Jackson
         
         // Create WeatherDTO
+        CurrentConditions current = apiResponse.getCurrentConditions();
+        Day today = apiResponse.getDays().get(0);
+        WeatherDTO weatherDTO = new WeatherDTO(current.getTemp(),
+                today.getTempmax(),
+                today.getTempmin(),
+                current.getHumidity(),
+                current.getConditions(),
+                today.getPrecip(),
+                current.getWindspeed(),
+                convertWindDirection(current.getWinddir())
+                );
         
         // Return WeatherDTO
-        return null;
+        return weatherDTO;
     }
 }
