@@ -1,3 +1,8 @@
+/*
+ * Represents daily weather data returned by
+ * the API.
+ */
+
 package model.api;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

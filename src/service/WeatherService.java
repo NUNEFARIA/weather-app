@@ -1,3 +1,11 @@
+/*
+ * Service layer of the application.
+ * Responsible for:
+ * - Validating user input.
+ * - Consuming the Visual Crossing API.
+ * - Processing the JSON response.
+ * - Converting API data into application objects.
+ */
 package service;
 
 import config.EnvConfig;

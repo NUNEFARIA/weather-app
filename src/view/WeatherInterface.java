@@ -1,3 +1,11 @@
+/*
+ * Graphical user interface of the application.
+ * Responsible for:
+ * - Capturing the city entered by the user.
+ * - Requesting weather data from WeatherService.
+ * - Displaying weather information on the screen.
+ */
+
 package view;
 
 import javax.swing.*;

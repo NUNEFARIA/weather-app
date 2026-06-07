@@ -1,3 +1,8 @@
+/*
+ * Represents the current weather conditions
+ * returned by the API.
+ */
+
 package model.api;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

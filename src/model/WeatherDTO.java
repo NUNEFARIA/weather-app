@@ -1,3 +1,9 @@
+/*
+ * Data Transfer Object of the application.
+ * Stores only the weather information required
+ * for display in the graphical interface.
+ */
+
 package model;
 
 public class WeatherDTO {

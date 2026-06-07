@@ -1,3 +1,8 @@
+/*
+ * Represents the main response returned by the
+ * Visual Crossing API.
+ */
+
 package model.api;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

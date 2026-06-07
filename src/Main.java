@@ -1,4 +1,8 @@
-import service.WeatherService;
+/*
+* Main application class.
+* Responsible for starting the graphical user interface.
+*/
+
 import view.WeatherInterface;
 
 import java.io.IOException;

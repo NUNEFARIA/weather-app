@@ -1,3 +1,8 @@
+/*
+ * Application configuration class.
+ * Responsible for loading environment variables,
+ * including the API authentication key.
+ */
 package config;
 
 import io.github.cdimascio.dotenv.Dotenv;
