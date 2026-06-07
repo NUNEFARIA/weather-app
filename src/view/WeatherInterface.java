@@ -11,6 +11,10 @@ public class WeatherInterface extends JFrame {
     // User text field
     private JTextField cityField;
     
+    // default window size
+    private static final int WINDOW_WIDTH = 500;
+    private static final int WINDOW_HEIGHT = 400;
+    
     // Weather search service
     private WeatherService weatherService;
     
@@ -30,11 +34,29 @@ public class WeatherInterface extends JFrame {
         // init Weather search service
         weatherService = new WeatherService();
         
+        // The Window
+        configureFrame();
+        
+        // Add search panel to window top
+        add(buildSearchPanel(), BorderLayout.NORTH);
+        
+        // Add results panel to window center
+        add(buildResultsPanel(), BorderLayout.CENTER);
+        
+        // Turn visible the window
+        setVisible(true);
+        
+        // initializes with cursor in the field
+        cityField.requestFocusInWindow();
+    }
+    
+    private void configureFrame() {
+        
         // Window title
         setTitle("Weather APP");
         
         // Window size
-        setSize(500,400);
+        setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
         
         // Window default close operation
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -44,12 +66,15 @@ public class WeatherInterface extends JFrame {
         
         // Window layout
         setLayout(new BorderLayout());
+    }
+    
+    private JPanel buildSearchPanel() {
         
         // Top panel
-        JPanel topPanel = new JPanel();
+        JPanel searchPanel = new JPanel();
         
         // Add label to the top panel
-        topPanel.add(new JLabel("Cidade:"));
+        searchPanel.add(new JLabel("Cidade:"));
         
         // sized text field
         cityField = new JTextField(20);
@@ -60,16 +85,21 @@ public class WeatherInterface extends JFrame {
         );
         
         // Add user text field to the top panel
-        topPanel.add(cityField);
+        searchPanel.add(cityField);
         
         // Search button
         JButton searchButton = new JButton("Buscar");
         
+        // Add action to button
         searchButton.addActionListener(e -> searchWeather());
-        topPanel.add(searchButton);
         
-        // position top panel to the window top
-        add(topPanel,BorderLayout.NORTH);
+        // Add search button
+        searchPanel.add(searchButton);
+        
+        return searchPanel;
+    }
+    
+    private JPanel buildResultsPanel() {
         
         // Results panel
         JPanel resultsPanel = new JPanel();
@@ -97,14 +127,7 @@ public class WeatherInterface extends JFrame {
         resultsPanel.add(windSpeedLabel);
         resultsPanel.add(windDirectionLabel);
         
-        // Add results panel to the window center
-        add(resultsPanel, BorderLayout.CENTER);
-        
-        // initializes with cursor in the field
-        cityField.requestFocus();
-        
-        // Turn visible the window
-        setVisible(true);
+        return resultsPanel;
     }
     
     // Search the Weather
